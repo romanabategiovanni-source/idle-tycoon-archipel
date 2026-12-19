@@ -1,4 +1,4 @@
-# Archipel — Island Tycoon · 0.5
+# Archipel — Island Tycoon · 0.6
 
 Jeu de gestion solo en HTML, CSS et JavaScript, sans compilation. GitHub Pages peut publier directement la racine de main. Pour tester localement, lancer un serveur HTTP statique dans ce dossier.
 
@@ -9,3 +9,5 @@ Sur téléphone, ouvrir le jeu en portrait. Pincer pour zoomer, glisser pour dé
 La sauvegarde solo reste dans le stockage local du navigateur pour ce domaine. Les revenus hors ligne sont estimés à 65 % du potentiel de base pendant quatre heures maximum. Les défis se renouvellent à minuit, heure de l’appareil.
 
 Ambiance externe Epidemic Sound, droits de diffusion à vérifier.
+
+Noël au lagon se déroule du 1er décembre au 6 janvier inclus, selon la date locale. Trois récompenses par saison (5, 25 et 75 clients satisfaits). Le réglage de neige se trouve dans les paramètres. Les animations de flocons respectent la préférence de réduction des mouvements.

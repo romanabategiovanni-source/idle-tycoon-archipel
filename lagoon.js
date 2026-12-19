@@ -57,27 +57,37 @@ function shore(t){
  poly(ring(1.22,-9),'#5fddc63d');poly(ring(1.13,-8),'#76e4cf77')
  poly(ring(1.072+.009*Math.sin(t*1.7),-6),'#a4f3d9aa','#d9fff6a6',2)
  poly(ring(1.028,-6),'#fff2c6','#edffec',4)
- poly(ring(1,-5),'#eec483');poly(ring(1,1),'#ffdf95')
- poly(ring(.95,1),'#ffe6a5')
+ poly(ring(1,-5),'#eec483');poly(ring(1,1),(winter?'#e1f3fc':'#ffdf95'))
+ poly(ring(.95,1),(winter?'#f8fdff':'#ffe6a5'))
  for(let j=0;j<90;j++){
  let [x,y]=P(5+5.1*Math.cos(j*2.7),4+4.08*Math.sin(j*2.7),2)
- ellipse(x,y,1+j%4,.6+j%2,j%2?'#f0c77c':'#fff3c4')
+ ellipse(x,y,1+j%4,.6+j%2,j%2?(winter?'#bed8eb':'#f0c77c'):'#fff3c4')
  }
- poly(ring(.81,3),'#89c361','#c0dc79',6)
- poly(ring(.785,3),'#a9d969')
+ poly(ring(.81,3),(winter?'#accfe6':'#89c361'),(winter?'#d9edf9':'#c0dc79'),6)
+ poly(ring(.785,3),(winter?'#e8f4fc':'#a9d969'))
  for(let j=0;j<120;j++){
  let x=1+(j*61%103)*.078,y=1+(j*47%101)*.06,a=P(x,y,3)
- ellipse(...a,2+j%5,1+j%2,j%3?'#8bc65b':'#c3e880')
+ ellipse(...a,2+j%5,1+j%2,j%3?(winter?'#d3ebf8':'#8bc65b'):(winter?'#fcffff':'#c3e880'))
  }
  for(const [x,y,w,h] of [[-.31,3.54,10,1.42],[3.86,.8,1,6.53],[6.99,.9,.95,6.53],[1.04,4.52,.68,2.7],[1.24,6.7,8.35,.59]]){
- diamond(x-.05,y-.05,w+.1,h+.1,3,'#d7bb79')
- diamond(x,y,w,h,4,'#fae8bb')
+ diamond(x-.05,y-.05,w+.1,h+.1,3,(winter?'#a1c4d9':'#d7bb79'))
+ diamond(x,y,w,h,4,(winter?'#d3e5ef':'#fae8bb'))
  }
  for(let j=0;j<30;j++){
  let x=.05+j*.32
- for(let y of [3.7,4.36])diamond(x,y,.27,.25,5,j%3?'#f8deb0':'#fff1c8')
+ for(let y of [3.7,4.36])diamond(x,y,.27,.25,5,j%3?(winter?'#ebf7ff':'#f8deb0'):(winter?'#f8fbff':'#fff1c8'))
  }
  dock()
+ if(winter){
+  diamond(-.94,3.56,1.08,1.68,6,'#effaff')
+  diamond(-2.2,4,1.3,.8,6,'#f9fdff')
+  iceTrail()
+  snowFriend(5.42,.59);snowFriend(6.83,7.53)
+  for(let a of [-.9,.05])for(let b of [3.58,5.2])ellipse(...P(a,b,19),6,3,'white')
+  fir(ctx,...P(1.05,2.1),1.2,true)
+  const [u,v]=P(1.05,2.1)
+  parcel(ctx,u-21,v,15,'#cb334a');parcel(ctx,u+7,v+1,12,'#228d89')
+ }
  for(let j=0;j<4;j++){
  let a=P(-.9+j*.31,3.56,6)
  strokeLine([a,[a[0],a[1]-11]],'#a16d39',3)

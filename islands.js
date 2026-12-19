@@ -34,9 +34,10 @@ $('dismiss').onclick=$('shade').onclick=dockClose
 document.addEventListener('keydown',e=>{if(e.key==='Escape')dockClose()})
 function openTeam(i){selected=i;dockOpen('team')}
 function refreshIsland(s){
+ winterStatus(s)
  const live=eventRate(port(s))>1
  if(live)$('levelText').textContent='Festival +50 % · '+Math.ceil(180-port(s).clock%180)+' s'
- const m=missions.some(v=>ready(v,s))||dayReady(s)
+ const m=missions.some(v=>ready(v,s))||dayReady(s)||giftReady(s)
  $('quests').classList.toggle('ready',m)
  $('missionDot').classList.toggle('hidden',!m)
 }
@@ -73,7 +74,7 @@ function accounts(s){
 function drawIsles(s,t){
  for(let k=0;k<(s.land||0);k++){
   let [x,y]=[[285,84],[800,90],[273,544]][k]
-  ellipse(x,y,86+Math.sin(t),43,'#a4edd9');ellipse(x,y,77,38,'#fff6dd');ellipse(x,y,73,35,'#f1bc72');ellipse(x,y-5,73,35,'#ffe29c');ellipse(x,y-7,50,24,'#aed976')
+  ellipse(x,y,86+Math.sin(t),43,'#a4edd9');ellipse(x,y,77,38,'#fff6dd');ellipse(x,y,73,35,'#f1bc72');ellipse(x,y-5,73,35,winter?'#f2fcff':'#ffe29c');ellipse(x,y-7,50,24,winter?'#c2e0ed':'#aed976')
   ctx.save();ctx.translate(x-503,y-105)
   if(k===0){block(.2,.2,1.48,.5,0,7,'#f4cb8a','#c08049','#aa623c');boat(1.7,.01,t,'#c87548',.8);palm(-.4,.15,.9)}
   if(k===1){palm(-.3,.14,1.1);palm(.17,-.55,.8);for(let n=0;n<6;n++)shrub(n*.19-.4,.3,1,true)}
@@ -156,6 +157,7 @@ function paintTraveler(a,b,id,t){
   ctx=pic.getContext('2d')
   ctx.setTransform(2,0,0,2,36-2*OX,86-2*(OY-3))
   tourist(0,0,look,pose?(Math.asin((pose-4)/3)-look+8*Math.PI)/11:0)
+  if(winter)winterGuest(OX,OY-3,look)
   ctx=prior;travelers.set(key,pic)
  }
  ctx.drawImage(travelers.get(key),a-18,b-43,36,52)

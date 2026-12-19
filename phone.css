@@ -71,3 +71,15 @@
  .section-top{padding:6px 12px}
  .tabs{margin-bottom:6px}
 }
+#xmas{position:absolute;top:104px;left:16px;z-index:2;background:#a62339;color:#fff4d4;border:2px solid #fff4d4;box-shadow:0 3px #661b31;border-radius:20px;padding:8px 13px;font-size:14px;font-weight:850}
+#xmas:before{content:'❄  '}.winter #xmas.reward{background:#ffcf6a;color:#60330c}
+.winter .topbar,.winter #dockbar{background:#14334b}
+.winter #story{background:#fffaf0;border-color:#fff;box-shadow:0 6px #16415f66,0 12px 36px #09294755}
+.winter #advance,.festive button{background:#ae2942;color:white;border-color:#ec6773;box-shadow:0 3px #751c31}
+.festive{background:#103f49;color:#fff9dd;border:2px solid #fcd387}.festive p{color:#e1f3f6}
+.parcels{display:flex;gap:6px;margin:12px 0}.parcels span{flex:1;padding:8px 2px;background:#245862;border-radius:10px;text-align:center;font-size:13px}.parcels .current{color:#55321a;background:#ffdb78}.parcels .taken{background:#217859}
+@media(max-width:760px),(pointer:coarse) and (max-width:1024px){
+ #xmas{top:calc(var(--top) + 134px);left:11px;font-size:12px;padding:9px}
+ .winter #toast{top:calc(var(--top) + 183px)}
+}
+@media(max-height:660px){#xmas{top:calc(var(--top,10px) + 116px);padding:6px;font-size:11px}}
