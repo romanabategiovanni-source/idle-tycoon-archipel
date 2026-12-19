@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#123f48"><title>Archipel — Island Tycoon</title><link rel="stylesheet" href="style.css"></head>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#123f48"><title>Archipel — Island Tycoon</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="phone.css"></head>
 <body>
 <div id="game">
 <header class="topbar">
@@ -9,9 +9,9 @@
     <div class="stat"><span class="stat-icon gain">↗</span><div><small>POTENTIEL / S</small><strong id="rate">6 $</strong></div></div>
     <div class="stat satisfaction"><span class="stat-icon heart">♥</span><div><small>RÉPUTATION</small><strong id="reputation">★ 1</strong></div></div>
   </div>
-  <div class="top-actions"><button id="modeBtn" class="top-button"><span>♟</span> <b id="modeText">Solo</b></button><button id="settingsBtn" class="square" title="Paramètres" aria-label="Paramètres">⚙</button></div>
+  <div class="top-actions"><button id="settingsBtn" class="square" title="Paramètres" aria-label="Paramètres">⚙</button></div>
 </header>
-<div id="duelbar" class="duelbar hidden"></div>
+
 <main class="game-layout">
   <section class="world" aria-label="Carte interactive de l'île">
     <canvas id="island" aria-label="Archipel isométrique interactif"></canvas>
@@ -23,11 +23,11 @@
       <div class="tip"><span>☀</span><div><strong id="worldTitle">Bienvenue au lagon !</strong><small id="worldTip">Touchez un bâtiment pour le développer.</small></div><button id="quick"></button></div>
       <div class="map-controls"><button id="labels" title="Masquer les noms" aria-label="Masquer les noms" aria-pressed="false">Aa</button><button id="zoomOut" aria-label="Dézoomer">−</button><button id="zoomIn" aria-label="Zoomer">+</button><button id="zoomReset" aria-label="Recentrer">⌖</button></div>
     </div>
-    <div id="toast" class="toast" role="status"></div>
+    <div id="dockbar"><button id="manage">Gestion</button><button id="crew">Équipe</button><button id="quests">Défis</button><button id="ledger">Bilan</button></div><div id="toast" class="toast" role="status"></div>
   </section>
-  <aside class="management">
-    <div class="section-top"><div><p class="eyebrow">GESTION DE L'ÎLE</p><h1>Mon complexe</h1></div><span class="count" id="builtCount">1 / 6</span></div>
-    <div class="tabs"><button class="tab active" data-tab="buildings">Bâtiments</button><button class="tab" data-tab="missions">Objectifs <span id="missionDot" class="dot hidden"></span></button><button class="tab" data-tab="stats">Bilan</button></div>
+  <button id="shade" aria-label="Retour à la carte"></button><aside class="management" id="sheet">
+    <div class="section-top"><div><p class="eyebrow">GESTION DE L'ÎLE</p><h1>Mon complexe</h1></div><span class="count" id="builtCount">1 / 6</span><button id="dismiss" aria-label="Fermer la gestion">×</button></div>
+    <div class="tabs"><button class="tab active" data-tab="buildings">Bâtiments</button><button class="tab" data-tab="team">Équipe</button><button class="tab" data-tab="missions">Défis <span id="missionDot" class="dot hidden"></span></button><button class="tab" data-tab="stats">Bilan</button></div>
     <div id="panel" class="panel"></div>
     <div class="management-bottom">
       <button id="welcomeBtn" class="welcome"><span class="welcome-icon">☀</span><span><b>Accueillir un visiteur</b><small>Bonus immédiat</small></span><strong id="welcomeMoney">+15 $</strong></button>
@@ -42,5 +42,5 @@
 <button id="skipFlight">Passer l’introduction</button>
 <div id="story"><strong id="speaker">Île du Lagon</strong><p id="line" aria-live="polite">Votre hydravion approche du ponton…</p><button id="advance">Atterrir</button></div>
 </section>
-<script src="game.js"></script><script src="guests.js"></script><script src="lagoon.js"></script><script src="arrival.js"></script>
+<script src="game.js"></script><script src="guests.js"></script><script src="lagoon.js"></script><div id="rotate"><strong>Archipel</strong><p>Remets ton téléphone à la verticale pour jouer.</p></div><script src="islands.js"></script><script src="arrival.js"></script>
 </body></html>

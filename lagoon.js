@@ -2,7 +2,7 @@
 let panX=0,panY=0,drag=null,suppress=false,waterTime=0
 function resetView(){zoom=1;panX=panY=0}
 function changeZoom(f,x=cw/2,y=ch/2){
- const next=Math.max(.82,Math.min(2.6,zoom*f)),ratio=next/zoom
+ const next=Math.max(.56,Math.min(3.4,zoom*f)),ratio=next/zoom
  panX=(panX+cw/2-x)*ratio+x-cw/2
  panY=(panY+ch/2-y)*ratio+y-ch/2
  zoom=next
@@ -14,21 +14,36 @@ canvas.addEventListener('wheel',e=>{
  if(e.ctrlKey||innerWidth<761)return
  e.preventDefault();changeZoom(Math.exp(-e.deltaY*.0012),e.offsetX,e.offsetY)
 },{passive:false})
+const compact=matchMedia('(max-width:760px),(pointer:coarse) and (max-width:1024px)')
+const landscape=matchMedia('(orientation:landscape) and (pointer:coarse) and (max-height:600px),(orientation:landscape) and (max-height:500px) and (max-width:960px)')
+const fingers=new Map()
+function pair(){
+ const [a,b]=fingers.values()
+ return b?{x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}:a
+}
 canvas.addEventListener('pointerdown',e=>{
- if(!e.isPrimary)return
- suppress=false;drag={x:e.clientX,y:e.clientY,a:panX,b:panY}
- canvas.setPointerCapture(e.pointerId)
+ if(e.button!==0||fingers.size>=2)return
+ if(!fingers.size)suppress=false
+ else suppress=true
+ fingers.set(e.pointerId,{x:e.offsetX,y:e.offsetY})
+ drag=pair();canvas.setPointerCapture(e.pointerId)
 })
 canvas.addEventListener('pointermove',e=>{
- if(!drag||!e.isPrimary)return
- let dx=e.clientX-drag.x,dy=e.clientY-drag.y
- if(Math.hypot(dx,dy)>6)suppress=true
- if(suppress){panX=drag.a+dx;panY=drag.b+dy}
+ if(!fingers.has(e.pointerId))return
+ fingers.set(e.pointerId,{x:e.offsetX,y:e.offsetY})
+ const point=pair(),dx=point.x-drag.x,dy=point.y-drag.y
+ if(!suppress&&Math.hypot(dx,dy)<5)return
+ suppress=true
+ if(point.d&&drag.d)changeZoom(point.d/drag.d,drag.x,drag.y)
+ panX+=dx;panY+=dy;drag=point
 })
-for(let name of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(name,()=>drag=null)
+for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,e=>{
+ if(fingers.delete(e.pointerId))drag=pair()
+})
+window.addEventListener('resize',()=>{fingers.clear();drag=null;resetView()})
 function camera(){
- screenScale=Math.min(cw/1060,ch/650)*zoom
- let bx=Math.max(0,525*screenScale-cw*.35),by=Math.max(0,310*screenScale-ch*.29)
+ screenScale=(compact.matches?Math.max(.34,Math.min(cw/690,(ch-248)/650)):Math.min(cw/1060,ch/650))*zoom
+ let bx=Math.max(0,650*screenScale-cw*.22),by=Math.max(0,500*screenScale-ch*.11)
  panX=Math.max(-bx,Math.min(bx,panX));panY=Math.max(-by,Math.min(by,panY))
  screenX=cw/2-550*screenScale+panX;screenY=ch/2-326*screenScale+panY
 }
@@ -113,7 +128,6 @@ function resortDetails(i,b){
  if(b.lv>=5){
   const [a,c]=P(x+w+.05,y+.33,5)
   strokeLine([[a,c],[a,c-68]],'#78502b',3)
-  poly([[a,c-68],[a+22,c-61+Math.sin(waterTime*4)*3],[a,c-54]],'#f85b47')
   ellipse(a,c-69,3,3,'#fff2bd')
  }
  if(b.lv>=10){
@@ -135,7 +149,7 @@ let holdingPanel=false,sparks=[]
 $('panel').addEventListener('pointerdown',()=>holdingPanel=true)
 for(let evt of ['pointerup','pointercancel','blur'])window.addEventListener(evt,()=>holdingPanel=false)
 function focusLot(i){
- if(zoom<=1){panX=panY=0;return}
+ if(!compact.matches&&zoom<=1){panX=panY=0;return}
  const d=defs[i],v=P(d.x+.9,d.y+.8,30)
  panX=(550-v[0])*screenScale;panY=(326-v[1])*screenScale
 }
@@ -174,7 +188,7 @@ $('labels').onclick=()=>{
  $('labels').setAttribute('aria-pressed',String(hideLabels))
 }
 function forecast(i,s){
- const next={b:s.b.map((b,k)=>k===i?{...b,lv:b.lv+1}:b)}
+ const next={...s,b:s.b.map((b,k)=>k===i?{...b,lv:b.lv+1}:b)}
  const tier=next.b[i].lv
- return '<div class="forecast">Niv. '+tier+' · '+money(3*income(i,next))+' par vente · '+serviceTime(next,i).toFixed(2).replace('.',',')+' s'+([3,5,10].includes(tier)?' · '+({3:'Jardin',5:'Fanion',10:'Guirlande'})[tier]:'')+'</div>'
+ return '<div class="forecast">Niv. '+tier+' · '+money(3*income(i,next)*(1-wage(next.b[i])))+' net · '+serviceTime(next,i).toFixed(2).replace('.',',')+' s'+([3,5,10].includes(tier)?' · '+({3:'Jardin',5:'Fanion',10:'Guirlande'})[tier]:'')+'</div>'
 }
