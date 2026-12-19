@@ -1,9 +1,15 @@
 "use strict";
-// One ferry every nine seconds. All simulation times are measured in seconds.
+// One ferry every 24 seconds. All simulation times are measured in seconds.
 const doors=[[2.82,3.21],[5.75,3.23],[2.05,6.96],[6.06,6.96],[8.95,3.23],[8.46,6.96]]
 const frames=new WeakMap()
 function port(s){
- return s.port??={clock:0,trip:0,serial:0,people:[],sales:0,lost:0,happy:0,history:[],counts:defs.map(()=>0)}
+ const p=s.port??={clock:0,trip:0,serial:0,people:[],sales:0,lost:0,happy:0,history:[],counts:defs.map(()=>0)}
+ if(p.period!==boatPeriod){
+  // Preserve the festival clock, sales and people already walking on legacy islands.
+  p.offset=p.clock? p.clock:0
+  p.trip=0;p.period=boatPeriod
+ }
+ return p
 }
 function serviceTime(s,i){return Math.max(1.7,3-.16*Math.min(6,s.b[i].lv-1)-(s.b[i].manager?.65:0))/(1+.1*training(s.b[i],2))}
 function route(i,back){
@@ -41,8 +47,8 @@ function simulate(s,seconds,at){
  day(s)
  while(seconds>.00001){
   const dt=Math.min(.05,seconds);seconds-=dt;p.clock+=dt
-  const phase=p.clock%9
-  if(p.clock>=p.trip*9+1.6){
+  const phase=(p.clock-p.offset)%boatPeriod
+  if(p.clock-p.offset>=p.trip*boatPeriod+1.6){
    p.people=p.people.filter(g=>g.phase!=='pier')
    disembark(s)
   }
@@ -84,13 +90,17 @@ function queueInfo(s,i){
  const q=port(s).people.filter(g=>g.i===i&&g.phase==='queue')
  return q.length?(q.length<=capacity(s.b[i])?'En service':(q.length-capacity(s.b[i]))+' en attente'):'Libre'
 }
+function arrivalIn(s){
+ const p=port(s)
+ return Math.max(0,Math.ceil(p.trip*boatPeriod+1.6-(p.clock-p.offset)))
+}
 function guestReport(s){
  let p=port(s),total=p.sales+p.lost
  const rows=[['Sur l’île',p.people.length],['En attente',s.b.reduce((a,b,i)=>a+Math.max(0,p.people.filter(g=>g.phase==='queue'&&g.i===i).length-capacity(b)),0)],['Ventes',fmt(p.sales)],['Départs sans achat',fmt(p.lost)],['Clients satisfaits',total?Math.round(p.happy/total*100)+' %':'—'],['Ventes sur 30 s',money(p.history.reduce((a,v)=>a+v[1],0))]]
  return '<div class="summary-box"><h3>Au fil des arrivées</h3>'+rows.map(([key,v])=>'<div class="balance-row">'+key+'<b>'+v+'</b></div>').join('')+'</div>'
 }
 function ferry(s,t){
- let v=port(s).clock%9,r=v<1.6?(1-v/1.6)**2:v<4.5?0:Math.min(1,((v-4.5)/3)**2)
+ let v=(port(s).clock-port(s).offset)%boatPeriod,r=v<1.6?(1-v/1.6)**2:v<4.5?0:Math.min(1,((v-4.5)/3)**2)
  if(v>7.5)return
  let x=-2.56-r*5,y=4.38+r*2
  boat(x,y,t,'#f28a51',1.45,false)

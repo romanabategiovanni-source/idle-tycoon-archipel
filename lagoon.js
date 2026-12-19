@@ -1,8 +1,8 @@
 "use strict"
 let panX=0,panY=0,drag=null,suppress=false,waterTime=0
-function resetView(){zoom=1;panX=panY=0}
+function resetView(){zoom=coastStage(solo)||solo.land?overview(solo):1;panX=panY=0}
 function changeZoom(f,x=cw/2,y=ch/2){
- const next=Math.max(.56,Math.min(3.4,zoom*f)),ratio=next/zoom
+ const next=Math.max(.32,Math.min(3.4,zoom*f)),ratio=next/zoom
  panX=(panX+cw/2-x)*ratio+x-cw/2
  panY=(panY+ch/2-y)*ratio+y-ch/2
  zoom=next
@@ -43,7 +43,7 @@ for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addE
 window.addEventListener('resize',()=>{fingers.clear();drag=null;resetView()})
 function camera(){
  screenScale=(compact.matches?Math.max(.34,Math.min(cw/690,(ch-248)/650)):Math.min(cw/1060,ch/650))*zoom
- let bx=Math.max(0,650*screenScale-cw*.22),by=Math.max(0,500*screenScale-ch*.11)
+ let bx=Math.max(0,920*screenScale-cw*.22),by=Math.max(0,680*screenScale-ch*.11)
  panX=Math.max(-bx,Math.min(bx,panX));panY=Math.max(-by,Math.min(by,panY))
  screenX=cw/2-550*screenScale+panX;screenY=ch/2-326*screenScale+panY
 }
@@ -52,7 +52,7 @@ function shore(t){
  const ring=(r,z)=>Array.from({length:160},(_,k)=>{
  let a=k*Math.PI/80,rad=r+.028*Math.sin(a*7)+.017*Math.cos(a*11)+.012*Math.cos(a*17)
  let sign=v=>Math.sign(v)*Math.pow(Math.abs(v),.42)
- return P(5+5.51*sign(Math.cos(a))*rad,4+4.44*sign(Math.sin(a))*rad,z)
+ return coastPoint(a,rad,z,terrainLevel)
  })
  poly(ring(1.22,-9),'#5fddc63d');poly(ring(1.13,-8),'#76e4cf77')
  poly(ring(1.072+.009*Math.sin(t*1.7),-6),'#a4f3d9aa','#d9fff6a6',2)
@@ -77,6 +77,7 @@ function shore(t){
  let x=.05+j*.32
  for(let y of [3.7,4.36])diamond(x,y,.27,.25,5,j%3?(winter?'#ebf7ff':'#f8deb0'):(winter?'#f8fbff':'#fff1c8'))
  }
+ coastGardens(terrainLevel)
  dock()
  if(winter){
   diamond(-.94,3.56,1.08,1.68,6,'#effaff')
@@ -166,8 +167,8 @@ function focusLot(i){
 function pressure(s,i){return port(s).people.some(g=>g.i===i&&g.phase==='queue'&&!g.served&&g.wait>g.patience*.56)}
 function updateQuick(s,done){
  let cost=upgradeCost(selected,s),button=$('quick')
- button.disabled=done||s.cash<cost
- button.textContent=(s.b[selected].lv?'Améliorer':'Ouvrir')+' · '+money(cost)
+ button.disabled=done||s.cash<cost||s.b[selected].lv>=50
+ button.textContent=s.b[selected].lv>=50?'Niveau maximal':(s.b[selected].lv?'Améliorer':'Ouvrir')+' · '+money(cost)
  const i=defs.findIndex((_,j)=>pressure(s,j))
  $('priority').hidden=i<0||done
  if(i>=0){
@@ -198,6 +199,7 @@ $('labels').onclick=()=>{
  $('labels').setAttribute('aria-pressed',String(hideLabels))
 }
 function forecast(i,s){
+ if(s.b[i].lv>=50)return '<div class="forecast">Niveau maximal atteint</div>'
  const next={...s,b:s.b.map((b,k)=>k===i?{...b,lv:b.lv+1}:b)}
  const tier=next.b[i].lv
  return '<div class="forecast">Niv. '+tier+' · '+money(3*income(i,next)*(1-wage(next.b[i])))+' net · '+serviceTime(next,i).toFixed(2).replace('.',',')+' s'+([3,5,10].includes(tier)?' · '+({3:'Jardin',5:'Fanion',10:'Guirlande'})[tier]:'')+'</div>'
