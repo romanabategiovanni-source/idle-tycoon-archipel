@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#123f48"><title>Archipel — Island Tycoon</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="game">
+<header class="topbar">
+  <div class="brand"><div class="brand-icon"><span>☀</span><i></i></div><div><strong>ARCHIPEL</strong><small>ISLAND TYCOON</small></div></div>
+  <div class="stats">
+    <div class="stat"><span class="stat-icon coin">✦</span><div><small>TRÉSOR</small><strong id="cash">80 $</strong></div></div>
+    <div class="stat"><span class="stat-icon gain">↗</span><div><small>POTENTIEL / S</small><strong id="rate">6 $</strong></div></div>
+    <div class="stat satisfaction"><span class="stat-icon heart">♥</span><div><small>RÉPUTATION</small><strong id="reputation">★ 1</strong></div></div>
+  </div>
+  <div class="top-actions"><button id="modeBtn" class="top-button"><span>♟</span> <b id="modeText">Solo</b></button><button id="settingsBtn" class="square" title="Paramètres" aria-label="Paramètres">⚙</button></div>
+</header>
+<div id="duelbar" class="duelbar hidden"></div>
+<main class="game-layout">
+  <section class="world" aria-label="Carte interactive de l'île">
+    <canvas id="island" aria-label="Archipel isométrique interactif"></canvas>
+    <div class="world-top">
+      <div class="island-badge"><div class="level-bubble" id="level">1</div><div><strong>Île du Lagon</strong><div class="xp"><i id="xpbar"></i></div><small id="levelText">Île en devenir</small></div></div>
+      <button id="boostBtn" class="boost"><span>⚡</span><div><b id="boostText">Boost x2</b><small id="boostDetail">30 secondes</small></div></button>
+    </div>
+    <button id="priority" hidden></button><div class="world-bottom">
+      <div class="tip"><span>☀</span><div><strong id="worldTitle">Bienvenue au lagon !</strong><small id="worldTip">Touchez un bâtiment pour le développer.</small></div><button id="quick"></button></div>
+      <div class="map-controls"><button id="labels" title="Masquer les noms" aria-label="Masquer les noms" aria-pressed="false">Aa</button><button id="zoomOut" aria-label="Dézoomer">−</button><button id="zoomIn" aria-label="Zoomer">+</button><button id="zoomReset" aria-label="Recentrer">⌖</button></div>
+    </div>
+    <div id="toast" class="toast" role="status"></div>
+  </section>
+  <aside class="management">
+    <div class="section-top"><div><p class="eyebrow">GESTION DE L'ÎLE</p><h1>Mon complexe</h1></div><span class="count" id="builtCount">1 / 6</span></div>
+    <div class="tabs"><button class="tab active" data-tab="buildings">Bâtiments</button><button class="tab" data-tab="missions">Objectifs <span id="missionDot" class="dot hidden"></span></button><button class="tab" data-tab="stats">Bilan</button></div>
+    <div id="panel" class="panel"></div>
+    <div class="management-bottom">
+      <button id="welcomeBtn" class="welcome"><span class="welcome-icon">☀</span><span><b>Accueillir un visiteur</b><small>Bonus immédiat</small></span><strong id="welcomeMoney">+15 $</strong></button>
+      <div class="save-status"><i></i><span id="saveText">Sauvegarde automatique</span><button id="helpBtn" aria-label="Aide">?</button></div>
+    </div>
+  </aside>
+</main>
+</div>
+<div class="modal-backdrop hidden" id="modal"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="close" id="closeModal" aria-label="Fermer">×</button><div id="modalBody"></div></section></div>
+<section id="arrival" hidden aria-label="Arrivée au lagon">
+<canvas id="flight"></canvas>
+<button id="skipFlight">Passer l’introduction</button>
+<div id="story"><strong id="speaker">Île du Lagon</strong><p id="line" aria-live="polite">Votre hydravion approche du ponton…</p><button id="advance">Atterrir</button></div>
+</section>
+<script src="game.js"></script><script src="guests.js"></script><script src="lagoon.js"></script><script src="arrival.js"></script>
+</body></html>
