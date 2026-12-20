@@ -95,3 +95,11 @@
 .itinerary{display:flow-root}
 .itinerary strong{font-size:14px}
 .itinerary small,.voyage progress{display:block;clear:both}
+.lot-actions{display:flex;gap:6px;min-width:0}
+#visit{background:#164f60;color:white;border-radius:11px;padding:8px 12px;font-weight:800;font-size:14px}
+.lot-actions #quick{flex:1;white-space:normal;line-height:1.15}
+.modal:has(#room){width:min(580px,100%);padding:16px}
+#room{width:100%;display:block;border-radius:16px}
+#roomData{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin:12px 0;color:#15585f}
+#roomData b{text-align:right}
+@media(max-width:365px){#visit{padding:7px} .lot-actions #quick{padding:6px;font-size:13px}}

@@ -7,13 +7,13 @@ function drawGround(t){
   terrainLevel=stage
   const saved=ctx
   ground=document.createElement('canvas')
-  ground.width=2310;ground.height=1440
+  ground.width=2820;ground.height=1650
   ctx=ground.getContext('2d')
-  ctx.setTransform(1.5,0,0,1.5,330,300)
+  ctx.setTransform(1.5,0,0,1.5,600,390)
   shore(0);ctx=saved
  }
  waterTime=t
- ctx.drawImage(ground,-220,-200,1540,960)
+ ctx.drawImage(ground,-400,-260,1880,1100)
  for(let j=0;j<20;j++){
   const a=j*2.35,r=1.09+Math.sin(j+t*1.6)*.02
   const side=v=>Math.sign(v)*Math.pow(Math.abs(v),.42)
@@ -132,7 +132,7 @@ function drawLot(i,b,can,t){
  const key=tier+'-'+!!b.manager+'-'+(!b.lv&&can)+'-'+capacity(b)
  if(lots[i]?.key!==key){
   const pic=document.createElement('canvas'),prior=ctx
-  pic.width=528;pic.height=600
+  panes=[];pic.width=528;pic.height=600
   ctx=pic.getContext('2d')
   ctx.setTransform(2,0,0,2,254-origin[0]*2,306-origin[1]*2)
   if(b.lv){
@@ -146,7 +146,7 @@ function drawLot(i,b,can,t){
     poly([[a-13,c-12],[a-5,c-6],[a,c-17],[a+5,c-6],[a+13,c-12],[a+10,c],[a-10,c]],'#ffda45','#a5601b',2)
    }
   }else garden(d.x,d.y,i,can)
-  ctx=prior;lots[i]={key,pic}
+  ctx=prior;lots[i]={key,pic,windows:panes};panes=null
  }
  ctx.save()
  if(b.lv){
@@ -184,7 +184,7 @@ function paintTraveler(a,b,id,t){
 function coastPoint(a,r,z,stage){
  const signed=v=>Math.sign(v)*Math.pow(Math.abs(v),.42)
  const u=signed(Math.cos(a)),v=signed(Math.sin(a))
- const spread=.044*stage
+ const spread=.22+.044*stage
  const channel=u<0?Math.min(1,Math.abs(v)*1.5)**2:1
  return P(5+5.51*u*r*(1+spread*channel),4+4.44*v*r*(1+spread),z)
 }
@@ -221,7 +221,7 @@ const isleGoals=[[8,25,60,130],[18,40,90,160],[30,55,110,200]]
 function isleStage(s,k){return isleGoals[k].filter(v=>totalLv(s)>=v).length}
 function islePoint(k,s){
  const v=coastStage(s)
- return [[285-v*12,60-v*10],[840+v*11,64-v*12],[250-v*10,554+v*10]][k]
+ return [[200-v*12,15-v*10],[901+v*11,17-v*12],[182-v*10,615+v*10]][k]
 }
 function shrubOnIsle(x,y,k,stage){
  ctx.save();ctx.translate(x-503,y-105)
@@ -232,7 +232,7 @@ function shrubOnIsle(x,y,k,stage){
  ctx.restore()
 }
 function overview(s){
- const span=1060+coastStage(s)*42
+ const span=1320+coastStage(s)*52
  const fit=Math.min(cw/span,(ch-(compact.matches?275:122))/(s.land?864:660))
  const base=compact.matches?Math.max(.34,Math.min(cw/690,(ch-248)/650)):Math.min(cw/1060,ch/650)
  return cw&&ch?Math.max(.32,Math.min(1,fit/base)):1

@@ -1,15 +1,15 @@
 "use strict"
 let panX=0,panY=0,drag=null,suppress=false,waterTime=0
-function resetView(){zoom=coastStage(solo)||solo.land?overview(solo):1;panX=panY=0}
+function resetView(){zoom=compact.matches?1.18:1.04;panX=panY=0}
 function changeZoom(f,x=cw/2,y=ch/2){
- const next=Math.max(.32,Math.min(3.4,zoom*f)),ratio=next/zoom
+ const next=Math.max(.32,Math.min(4.5,zoom*f)),ratio=next/zoom
  panX=(panX+cw/2-x)*ratio+x-cw/2
  panY=(panY+ch/2-y)*ratio+y-ch/2
  zoom=next
 }
 $('zoomIn').onclick=()=>changeZoom(1.25)
 $('zoomOut').onclick=()=>changeZoom(.8)
-$('zoomReset').onclick=resetView
+$('zoomReset').onclick=()=>{resetView();zoom=overview(solo)}
 canvas.addEventListener('wheel',e=>{
  if(e.ctrlKey||innerWidth<761)return
  e.preventDefault();changeZoom(Math.exp(-e.deltaY*.0012),e.offsetX,e.offsetY)
@@ -77,7 +77,13 @@ function shore(t){
  let x=.05+j*.32
  for(let y of [3.7,4.36])diamond(x,y,.27,.25,5,j%3?(winter?'#ebf7ff':'#f8deb0'):(winter?'#f8fbff':'#fff1c8'))
  }
- coastGardens(terrainLevel)
+ for(const {legs} of walks)for(const {x,y,dx,dy} of legs){
+ const pts=[P(x,y,4),P(x+dx,y+dy,4)]
+ strokeLine(pts,winter?'#c5dfed':'#dfbe80',18)
+ strokeLine(pts,winter?'#f7fdff':'#faeabb',13)
+}
+seaside(terrainLevel)
+coastGardens(terrainLevel)
  dock()
  if(winter){
   diamond(-.94,3.56,1.08,1.68,6,'#effaff')

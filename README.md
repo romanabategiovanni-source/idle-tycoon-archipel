@@ -1,4 +1,4 @@
-# Archipel — Island Tycoon · 0.8
+# Archipel — Island Tycoon · 0.9
 
 Jeu de gestion solo en HTML, CSS et JavaScript, sans compilation. GitHub Pages peut publier directement la racine de main. Pour tester localement, lancer un serveur HTTP statique dans ce dossier.
 
@@ -17,3 +17,7 @@ Chaque bâtiment grandit jusqu’au niveau 50. Le cumul des niveaux agrandit la 
 Un bateau arrive toutes les 24 secondes. Les 80 $ de départ permettent de passer la buvette au niveau 2. Les clients déjà présents et le compteur de ventes sont conservés à la reprise d’une ancienne partie.
 
 Défis propose un carnet de bord dès 2 niveaux cumulés. Le voilier part gratuitement pour 5 minutes, 45 minutes ou 4 heures selon la destination (2, 24 ou 75 niveaux cumulés). Chaque voyage validé ajoute 2, 3 ou 4 points de bonus au prix de vente des deux établissements concernés. Chaque route se termine après cinq voyages. Le même navigateur conserve le voyage en cours, dont le retour dépend de l’heure de l’appareil.
+
+Visiter ouvre l’intérieur animé de l’établissement sélectionné et suit ses services et ventes en direct. Les promeneurs et poissons servent de décor et ne modifient pas les recettes. Le cycle de lumière dure 20 minutes réelles, avec une transition d’une minute au crépuscule et à l’aube. La vue d’ensemble est disponible via le viseur.
+
+Les icônes PNG sont incluses pour le raccourci iOS et le manifeste Android. Un ancien raccourci peut garder son icône en cache.

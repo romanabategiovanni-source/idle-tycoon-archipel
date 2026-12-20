@@ -58,7 +58,7 @@ function drawVoyage(s,t){
  if(!s.voyage)return
  const r=routes[s.voyage.k],back=atPort(s)
  const phase=still.matches||back?0:Math.sin(t*.21)
- const x=555+phase*126,y=29-coastStage(s)*14+phase*18
+ const x=555+phase*126,y=-19-coastStage(s)*14+phase*18
  ctx.save();ctx.translate(x,y)
  if(!back&&!still.matches&&Math.cos(t*.21)<0)ctx.scale(-1,1)
  if(!back)for(let i=0;i<6;i++)ellipse(-36-i*11,5+Math.sin(i+t*2)*3,9-i,1.8,'#e1fff681')
