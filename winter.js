@@ -35,7 +35,7 @@ function winterPanel(s){
  const g=seasonal(s),n=countdown(s),done=g.step===3
  return '<div class="daily festive"><h3>Noël au lagon</h3><p>Du 1ᵉʳ décembre au 6 janvier inclus</p><p>'+ (done?'Les trois cadeaux sont ouverts. Joyeux Noël !':'Fais repartir '+giftGoals[g.step]+' clients satisfaits. Les attentes courtes comptent !')+'</p><div class="parcels">'+giftGoals.map((goal,i)=>'<span class="'+(i<g.step?'taken':i===g.step?'current':'')+'">'+(i<g.step?'✓':goal+' ♥')+'<br>'+money(g.prize*[1,3,7][i])+'</span>').join('')+'</div>'+(done?'':'<progress max="'+giftGoals[g.step]+'" value="'+Math.min(giftGoals[g.step],n)+'"></progress><button id="unwrap" '+(giftReady(s)?'':'disabled')+'>'+(giftReady(s)?'Ouvrir mon cadeau':n+' / '+giftGoals[g.step]+' clients satisfaits')+'</button>')+'</div>'
 }
-$('xmas').onclick=()=>dockOpen('missions')
+$('xmas').onclick=()=>{dockOpen('missions');$('panel').querySelector('.festive')?.scrollIntoView({block:'start'})}
 $('panel').addEventListener('click',e=>{
  if(e.target.id!=='unwrap'||!giftReady(solo))return
  const g=seasonal(solo),amount=g.prize*[1,3,7][g.step++]

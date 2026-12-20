@@ -167,6 +167,7 @@ function focusLot(i){
 function pressure(s,i){return port(s).people.some(g=>g.i===i&&g.phase==='queue'&&!g.served&&g.wait>g.patience*.56)}
 function updateQuick(s,done){
  let cost=upgradeCost(selected,s),button=$('quick')
+ button.style.setProperty("--funds",s.b[selected].lv>=50?"0%":Math.min(100,s.cash*100/cost)+"%")
  button.disabled=done||s.cash<cost||s.b[selected].lv>=50
  button.textContent=s.b[selected].lv>=50?'Niveau maximal':(s.b[selected].lv?'Améliorer':'Ouvrir')+' · '+money(cost)
  const i=defs.findIndex((_,j)=>pressure(s,j))

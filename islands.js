@@ -41,7 +41,7 @@ function refreshIsland(s){
  const live=eventRate(port(s))>1
  if(!live)$('levelText').textContent='Bateau dans '+arrivalIn(s)+' s'
  if(live)$('levelText').textContent='Festival +50 % · '+Math.ceil(180-port(s).clock%180)+' s'
- const m=missions.some(v=>ready(v,s))||dayReady(s)||giftReady(s)
+ const m=missions.some(v=>ready(v,s))||dayReady(s)||giftReady(s)||atPort(s)
  $('quests').classList.toggle('ready',m)
  $('missionDot').classList.toggle('hidden',!m)
 }

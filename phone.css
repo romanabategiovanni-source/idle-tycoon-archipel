@@ -83,3 +83,15 @@
  .winter #toast{top:calc(var(--top) + 183px)}
 }
 @media(max-height:660px){#xmas{top:calc(var(--top,10px) + 116px);padding:6px;font-size:11px}}
+
+.voyage header{display:flex;align-items:center;justify-content:space-between;padding:15px;margin:-14px -14px 12px;border-radius:16px 16px 0 0;background:linear-gradient(115deg,#10374b,#147978);color:#fff;font-size:18px}
+.voyage header span{font-size:13px;border:1px solid #ffffff70;border-radius:20px;padding:4px 10px;color:#ffe696}
+.itinerary{border-top:1px solid #d5e5d6;padding:11px 0 5px}
+.itinerary small{color:#516964}
+.voyage progress{width:100%;accent-color:#188876}
+.voyage .primary{background:#126866}
+#quick:disabled{background:linear-gradient(to right,#b5e3c9 var(--funds,0%),#e5e9dd var(--funds,0%));color:#284d41}
+.postcard{width:53px;height:53px;float:left;margin:0 10px 6px 0;border-radius:12px}
+.itinerary{display:flow-root}
+.itinerary strong{font-size:14px}
+.itinerary small,.voyage progress{display:block;clear:both}
